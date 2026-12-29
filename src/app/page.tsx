@@ -4,7 +4,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
 import { PortfolioFooter } from "@/components/portfolio-footer";
 import { SiteHeader } from "@/components/site-header";
-import { type CaseStudy, coachScreens, getCaseStudy, contentUpdated, professionalExperience, profile, quickAnswers, skillGroups } from "@/data/portfolio";
+import { type CaseStudy, coachScreens, getCaseStudy, contentUpdated, professionalExperience, profile, skillGroups } from "@/data/portfolio";
 import { pageMetadata } from "@/lib/metadata";
 
 function experienceHref(company: string) {
@@ -145,20 +145,6 @@ export default function Home() {
             {skillGroups.map((group) => <article key={group.title} data-reveal className="border-b border-r border-line p-5 md:p-8"><h3 className="text-xl font-medium md:text-2xl">{group.title}</h3><p className="mt-4 text-sm leading-6 text-muted">{group.outcome}</p></article>)}
           </div>
           <Link href="/skills" className="mt-8 inline-flex min-h-11 items-center gap-2 border-b border-foreground text-sm font-semibold">See skills, tools, and evidence <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-        </section>
-
-        <section className="border-t border-line bg-surface">
-          <div className="mx-auto max-w-[90rem] px-5 py-12 md:px-10 md:py-24 xl:px-16">
-            <h2 className="text-[1.75rem] font-medium leading-[1.15] md:text-6xl">Madhur Jain, in brief.</h2>
-            <div className="mt-10 divide-y divide-line border-y border-line">
-              {quickAnswers.map((item) => (
-                <article key={item.question} className="grid gap-3 py-6 md:grid-cols-[minmax(13rem,0.45fr)_minmax(0,1fr)] md:gap-10 md:py-8">
-                  <h3 className="text-lg font-semibold leading-snug">{item.question}</h3>
-                  <p className="max-w-3xl text-base leading-7 text-muted">{item.answer}</p>
-                </article>
-              ))}
-            </div>
-          </div>
         </section>
       </main>
       <PortfolioFooter />

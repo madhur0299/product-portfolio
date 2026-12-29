@@ -131,7 +131,7 @@ export const profile: Profile = {
   headlineLead: "I ship AI products and define how they get judged.",
   headlineTrail: "Five years owning revenue taught me which ones matter.",
   summary:
-    "I started in D2C ecommerce operations and ended up building agents. The through-line is a computer science degree I never stopped using: I can specify a system, decide how it gets evaluated, and stay with it through release.",
+    "I'm a product manager at PRISM, the parent company of OYO, working on pricing, conversion, and AI products for OYO US and Motel 6. Before that, I grew Android subscriptions at SplashLearn and D2C brands at Honasa (Mamaearth). The through-line is a computer science degree I never stopped using: I can specify a system, decide how it gets evaluated, and stay with it through release.",
   bio:
     "Madhur Jain is a product manager at PRISM, the parent company of OYO, working on pricing, conversion, and AI products for OYO US and G6 Hospitality (Motel 6 and Studio 6). Madhur has 5+ years of experience across travel, D2C ecommerce, and subscriptions, and a computer science degree from The LNM Institute of Information Technology.",
   availability:
@@ -147,7 +147,7 @@ export const education = {
   timeframe: "August 2017 - May 2021",
 };
 
-// Self-contained answers: each one should still make sense when quoted without the page around it.
+// Used only in /llms.txt. Every fact here must also be visible on the site.
 export const quickAnswers = [
   {
     question: "What does Madhur Jain work on?",

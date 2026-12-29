@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
-import { caseStudies } from "@/data/portfolio";
+import { caseStudies, contentUpdated } from "@/data/portfolio";
+import { siteUrl } from "@/lib/metadata";
 
-const siteUrl = "https://www.madhurjain.in";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const portfolioRoutes = ["work", "experience", "coach", "skills", "how-i-work", "resume"];
@@ -9,12 +9,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: siteUrl,
+      lastModified: contentUpdated,
     },
     ...portfolioRoutes.map((route) => ({
       url: `${siteUrl}/${route}`,
+      lastModified: contentUpdated,
     })),
     ...caseStudies.map((caseStudy) => ({
       url: `${siteUrl}/work/${caseStudy.slug}`,
+      lastModified: contentUpdated,
     })),
   ];
 }

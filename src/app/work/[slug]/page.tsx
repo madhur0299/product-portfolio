@@ -4,9 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CoachDemoVideo } from "@/components/coach-demo-video";
+import { JsonLd } from "@/components/json-ld";
 import { PortfolioFooter } from "@/components/portfolio-footer";
 import { SiteHeader } from "@/components/site-header";
-import { caseStudies, coachScreens, getCaseStudy, profile } from "@/data/portfolio";
+import { caseStudies, coachScreens, contentUpdated, getCaseStudy, profile } from "@/data/portfolio";
+import { siteUrl } from "@/lib/metadata";
 
 type CasePageProps = {
   params: Promise<{ slug: string }>;
@@ -22,32 +24,28 @@ export async function generateMetadata({ params }: CasePageProps): Promise<Metad
 
   if (!caseStudy) return { title: "Work detail not found" };
 
-  const title = caseStudy.title;
   const path = `/work/${caseStudy.slug}`;
+  const socialTitle = `${caseStudy.seoTitle} | ${profile.name}`;
 
+  // Social images come from opengraph-image.tsx in this folder.
   return {
-    title,
-    description: caseStudy.summary,
+    title: caseStudy.seoTitle,
+    description: caseStudy.seoDescription,
     alternates: { canonical: path },
     openGraph: {
       type: "article",
-      url: `https://www.madhurjain.in${path}`,
-      title,
-      description: caseStudy.summary,
-      images: [
-        {
-          url: "/opengraph-image",
-          width: 1200,
-          height: 630,
-          alt: `${caseStudy.title} case study by ${profile.name}`,
-        },
-      ],
+      url: `${siteUrl}${path}`,
+      title: socialTitle,
+      description: caseStudy.seoDescription,
+      siteName: `${profile.name} Portfolio`,
+      publishedTime: caseStudy.published,
+      modifiedTime: contentUpdated,
+      authors: [siteUrl],
     },
     twitter: {
       card: "summary_large_image",
-      title,
-      description: caseStudy.summary,
-      images: ["/opengraph-image"],
+      title: socialTitle,
+      description: caseStudy.seoDescription,
     },
   };
 }
@@ -57,6 +55,37 @@ export default async function WorkDetailPage({ params }: CasePageProps) {
   const caseStudy = getCaseStudy(slug);
 
   if (!caseStudy) notFound();
+
+  const url = `${siteUrl}/work/${caseStudy.slug}`;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: caseStudy.title,
+        description: caseStudy.summary,
+        url,
+        mainEntityOfPage: url,
+        image: `${url}/opengraph-image`,
+        datePublished: caseStudy.published,
+        dateModified: contentUpdated,
+        inLanguage: "en",
+        keywords: caseStudy.tags.join(", "),
+        author: { "@type": "Person", "@id": `${siteUrl}/#person`, name: profile.name, url: siteUrl },
+        isPartOf: { "@id": `${siteUrl}/#website` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+          { "@type": "ListItem", position: 2, name: "Work", item: `${siteUrl}/work` },
+          { "@type": "ListItem", position: 3, name: caseStudy.title, item: url },
+        ],
+      },
+    ],
+  };
+  const updatedLabel = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(contentUpdated));
 
   const isCoach = caseStudy.slug === "coach-cross-platform";
   const currentIndex = caseStudies.findIndex((item) => item.slug === slug);
@@ -98,6 +127,10 @@ export default async function WorkDetailPage({ params }: CasePageProps) {
               <div className="border-b border-line py-4">
                 <dt className="text-muted">Product area</dt>
                 <dd className="mt-1 font-semibold">{caseStudy.tags.slice(0, 3).join(", ")}</dd>
+              </div>
+              <div className="border-b border-line py-4">
+                <dt className="text-muted">Written by</dt>
+                <dd className="mt-1 font-semibold">{profile.name}, updated {updatedLabel}</dd>
               </div>
             </dl>
           </div>
@@ -238,6 +271,7 @@ export default async function WorkDetailPage({ params }: CasePageProps) {
       </section>
       </main>
       <PortfolioFooter />
+      <JsonLd data={structuredData} />
     </>
   );
 }

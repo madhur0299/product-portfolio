@@ -1,9 +1,10 @@
 import { ArrowRight, ArrowUpRight, Download, Mail } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { JsonLd } from "@/components/json-ld";
 import { PortfolioFooter } from "@/components/portfolio-footer";
 import { SiteHeader } from "@/components/site-header";
-import { type CaseStudy, coachScreens, getCaseStudy, professionalExperience, profile, skillGroups } from "@/data/portfolio";
+import { type CaseStudy, coachScreens, getCaseStudy, contentUpdated, professionalExperience, profile, quickAnswers, skillGroups } from "@/data/portfolio";
 import { pageMetadata } from "@/lib/metadata";
 
 function experienceHref(company: string) {
@@ -24,13 +25,14 @@ const profilePageData = {
   "@id": "https://www.madhurjain.in/#profile-page",
   url: "https://www.madhurjain.in",
   name: "Madhur Jain product portfolio",
+  dateModified: contentUpdated,
   mainEntity: { "@id": "https://www.madhurjain.in/#person" },
   isPartOf: { "@id": "https://www.madhurjain.in/#website" },
 };
 
 export const metadata = pageMetadata(
   "Product Manager for Growth, Pricing and AI",
-  "Madhur Jain is a product manager with a computer science background, leading pricing and conversion for the OYO and Motel 6 US portfolio and building evaluated AI systems for analysis and operations.",
+  "Madhur Jain is a product manager at PRISM, the parent company of OYO, working on pricing, conversion, and AI products for OYO US and Motel 6.",
   "/",
 );
 
@@ -45,6 +47,7 @@ export default function Home() {
           <div className="hero-orbit absolute inset-0" aria-hidden="true" data-parallax="0.13" />
           <div className="relative mx-auto grid max-w-[90rem] items-center gap-8 px-5 py-10 md:gap-10 md:px-10 md:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(17rem,0.46fr)] lg:gap-16 xl:px-16">
             <div>
+              <p className="mb-5 text-sm leading-6 text-white/70 md:text-base">{profile.name}, Product Manager at PRISM (parent company of OYO)</p>
               <h1 className="max-w-[22ch] text-3xl font-semibold leading-[1.1] text-balance sm:text-5xl sm:leading-[1.05] lg:text-6xl">
                 <span className="block">{profile.headlineLead}</span>
                 <span className="mt-2 block text-white/50">{profile.headlineTrail}</span>
@@ -143,9 +146,23 @@ export default function Home() {
           </div>
           <Link href="/skills" className="mt-8 inline-flex min-h-11 items-center gap-2 border-b border-foreground text-sm font-semibold">See skills, tools, and evidence <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </section>
+
+        <section className="border-t border-line bg-surface">
+          <div className="mx-auto max-w-[90rem] px-5 py-12 md:px-10 md:py-24 xl:px-16">
+            <h2 className="text-[1.75rem] font-medium leading-[1.15] md:text-6xl">Madhur Jain, in brief.</h2>
+            <div className="mt-10 divide-y divide-line border-y border-line">
+              {quickAnswers.map((item) => (
+                <article key={item.question} className="grid gap-3 py-6 md:grid-cols-[minmax(13rem,0.45fr)_minmax(0,1fr)] md:gap-10 md:py-8">
+                  <h3 className="text-lg font-semibold leading-snug">{item.question}</h3>
+                  <p className="max-w-3xl text-base leading-7 text-muted">{item.answer}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
       <PortfolioFooter />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageData) }} />
+      <JsonLd data={profilePageData} />
     </>
   );
 }

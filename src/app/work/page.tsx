@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
   "Product Management Case Studies",
-  "Case studies from Madhur Jain's product work: an evaluated NL-to-SQL workflow at PRISM, Android subscriber growth at SplashLearn, D2C conversion at Honasa, and the Coach cross-platform build.",
+  "Case studies by Madhur Jain: AI analytics and operations agents at PRISM, Android growth at SplashLearn, D2C conversion at Honasa, and the Coach app.",
   "/work",
 );
 

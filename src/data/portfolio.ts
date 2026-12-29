@@ -32,6 +32,7 @@ export type Profile = {
   headlineLead: string;
   headlineTrail: string;
   summary: string;
+  bio: string;
   availability: string;
 };
 
@@ -62,6 +63,9 @@ export type PlatformProof = {
 
 export type CaseStudy = {
   slug: string;
+  seoTitle: string;
+  seoDescription: string;
+  published: string;
   eyebrow: string;
   title: string;
   company: string;
@@ -128,9 +132,49 @@ export const profile: Profile = {
   headlineTrail: "Five years owning revenue taught me which ones matter.",
   summary:
     "I started in D2C ecommerce operations and ended up building agents. The through-line is a computer science degree I never stopped using: I can specify a system, decide how it gets evaluated, and stay with it through release.",
+  bio:
+    "Madhur Jain is a product manager at PRISM, the parent company of OYO, working on pricing, conversion, and AI products for OYO US and G6 Hospitality (Motel 6 and Studio 6). Madhur has 5+ years of experience across travel, D2C ecommerce, and subscriptions, and a computer science degree from The LNM Institute of Information Technology.",
   availability:
     "Open to senior product roles in growth, monetization, or AI and data products.",
 };
+
+// Date of the last substantive content change. Feeds the sitemap, article schema, and case-study bylines.
+export const contentUpdated = "2026-12-29";
+
+export const education = {
+  institution: "The LNM Institute of Information Technology",
+  degree: "Bachelor of Engineering in Computer Science",
+  timeframe: "August 2017 - May 2021",
+};
+
+// Self-contained answers: each one should still make sense when quoted without the page around it.
+export const quickAnswers = [
+  {
+    question: "What does Madhur Jain work on?",
+    answer:
+      "Madhur Jain is a Product Manager III at PRISM, the parent company of OYO, responsible for pricing, conversion, and AI products across OYO US and G6 Hospitality (Motel 6 and Studio 6), a portfolio of around 10,000 bookings a day.",
+  },
+  {
+    question: "What AI products has Madhur Jain shipped?",
+    answer:
+      "Madhur shipped a two-agent natural-language-to-SQL analytics agent that reaches 85% accuracy on a golden dataset and is used by six teams at PRISM. Madhur is also building a general-manager operations agent, in pilot at 40 UK and Europe properties, that has replaced the on-site general manager at three UK properties and saves €24K a year.",
+  },
+  {
+    question: "What results has Madhur Jain delivered in pricing and growth?",
+    answer:
+      "At PRISM, a dynamic fee module added $2M in annual margin, and pricing-transparency work lifted hotel-page-to-booking conversion 10%, worth ~$750K in annual booking value. At SplashLearn, web-to-app migration lifted trial-to-paid 15% and added ~$530K in annual subscriber LTV.",
+  },
+  {
+    question: "Where did Madhur Jain work before OYO?",
+    answer:
+      "Madhur was a product manager at SplashLearn from May 2024 to November 2025, leading Android subscriber growth. Before that, Madhur spent March 2021 to May 2024 at Honasa Consumer Limited (Mamaearth), growing from intern to product manager and owning aqualogica.in, the D2C site behind a ~$18M annual run rate.",
+  },
+  {
+    question: "What roles is Madhur Jain open to?",
+    answer:
+      "Senior product roles in growth, monetization, or AI and data products. Madhur is based in Gurugram, India, and is open to relocation.",
+  },
+];
 
 export const toolStack: ToolGroup[] = [
   {
@@ -138,12 +182,16 @@ export const toolStack: ToolGroup[] = [
     tools: ["LangChain", "LangGraph", "RAG", "Vector databases", "SQL", "Python", "Golden-dataset evaluation"],
   },
   {
+    title: "AI tools",
+    tools: ["Claude Code", "Codex", "Cursor", "Claude", "ChatGPT", "Gemini", "Lovable", "Google Stitch", "Google Flow", "Higgsfield", "Wispr Flow"],
+  },
+  {
     title: "Analytics and BI",
     tools: ["GA4", "Mixpanel", "CleverTap", "MoEngage", "Looker", "Power BI", "Metabase"],
   },
   {
     title: "Build and design",
-    tools: ["Figma", "JIRA", "Cursor", "Claude", "Codex", "Lovable", "Xcode", "Android Studio"],
+    tools: ["Figma", "JIRA", "Xcode", "Android Studio"],
   },
 ];
 
@@ -152,7 +200,7 @@ export const skillGroups: SkillGroup[] = [
     title: "AI products and workflow automation",
     outcome: "Turn business questions and repetitive operating work into evaluated AI workflows.",
     evidence:
-      "At PRISM I shipped a two-agent natural-language-to-SQL workflow that reaches 85% accuracy on a golden dataset of business queries, now used by six teams. I am building a general-manager operations agent across five functions, in pilot at 40 UK and Europe properties, against efficiency and accuracy criteria I defined.",
+      "At PRISM I shipped a two-agent natural-language-to-SQL workflow that reaches 85% accuracy on a golden dataset of business queries, now used by six teams. I am building a general-manager operations agent across five functions, in pilot at 40 UK and Europe properties; it has replaced the on-site general manager at three UK properties, saving €24K a year.",
     skills: [
       "Agentic workflows",
       "LLM evaluation and benchmarking",
@@ -167,12 +215,13 @@ export const skillGroups: SkillGroup[] = [
     title: "Growth, monetization, and conversion",
     outcome: "Find leverage in customer journeys and turn it into conversion, subscribers, and revenue.",
     evidence:
-      "Pricing transparency and a dynamic fee module at PRISM, Android subscriber growth and web-to-app migration at SplashLearn, and homepage, search, and referral funnels at Honasa. The levers differ; the method of finding them does not.",
+      "Pricing transparency, a dynamic fee module, and sponsored hotel listings at PRISM, Android subscriber growth and web-to-app migration at SplashLearn, and homepage, search, and referral funnels at Honasa. The levers differ; the method of finding them does not.",
     skills: [
       "Pricing and fees",
+      "Sponsored listings",
       "Subscription growth",
       "Funnel analytics",
-      "Experimentation",
+      "A/B testing and experimentation",
       "Referral and acquisition systems",
       "Retention and activation",
       "D2C ecommerce",
@@ -182,11 +231,13 @@ export const skillGroups: SkillGroup[] = [
     title: "Product strategy and delivery",
     outcome: "Move ambiguous opportunities from a decision to a launch with teams aligned around the customer and business.",
     evidence:
-      "Across US consumer pricing and conversion, Android subscriber growth, and multi-brand ecommerce systems, I have set roadmap, tradeoffs, launch conditions, and stakeholder alignment, and owned deployment and release validation for the AI systems I ship.",
+      "Across US consumer pricing and conversion, Android subscriber growth, and multi-brand ecommerce systems, I have set roadmap, tradeoffs, launch conditions, and stakeholder alignment. At PRISM I work with seven engineering teams across the US, UK, and Europe, and own deployment and release validation for the AI systems I ship.",
     skills: [
+      "Product vision and strategy",
       "Roadmapping",
       "GTM and launch",
       "PRDs and specs",
+      "Design reviews",
       "Release ownership",
       "Regulatory delivery",
       "Stakeholder alignment",
@@ -200,6 +251,7 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       "SQL",
       "Python",
+      "Quantitative analysis",
       "Product analytics",
       "Data pipelines",
       "APIs and event architecture",
@@ -213,7 +265,7 @@ export const professionalExperience: ProfessionalExperience[] = [
     company: "PRISM (Parent Company of OYO)",
     timeframe: "November 2025 - Present",
     overview:
-      "Pricing and conversion for the OYO and Motel 6 US portfolio, around 10,000 bookings a day, plus the AI systems behind its analysis and daily property operations.",
+      "Pricing, conversion, and monetization for the OYO and Motel 6 US portfolio, around 10,000 bookings a day at a ~$80 average daily rate, plus the AI systems behind its analysis and daily property operations.",
     storyHref: "/work/ai-analytics-nl-to-sql",
     storyLabel: "Open the AI workflow case study",
     stages: [
@@ -221,14 +273,15 @@ export const professionalExperience: ProfessionalExperience[] = [
         role: "Product Manager III",
         timeframe: "November 2025 - Present",
         summary:
-          "US consumer platform, call centre, and G6 platform. Pricing and conversion ownership alongside AI product work for analysis and property operations.",
+          "OYO US and G6 (Motel 6, Studio 6) consumer platforms, and call centre products for both. Pricing and conversion ownership alongside AI product work for analysis and property operations.",
         achievements: [
           "Shipped a natural-language-to-SQL analytics agent at 85% accuracy against a golden dataset of business queries, using a two-agent architecture that generates SQL, executes queries, and visualizes outputs.",
-          "Rolled the agent out across six teams, moving day-to-day analysis ownership from analysts to product and business owners.",
-          "Building a general-manager operations agent for daily property operations, in pilot across 40 UK and Europe properties and five functions: finance, ground operations, vendor, compliance, and revenue, against efficiency and accuracy criteria I defined.",
-          "Own deployment and release validation for both systems, and automated internal PM workflows for research, benchmarking, Teams reporting, and PRDs.",
+          "Drove adoption across six teams, shifting daily analysis from analysts to business owners.",
+          "Building a general-manager operations agent for daily property operations, in pilot across 40 UK and Europe properties and five functions: finance, ground operations, vendor, compliance, and revenue. It has replaced the on-site general manager at three UK properties, saving €24K a year.",
+          "Own deployment and release validation for both systems, and built AI automations for four internal PM workflows: research, benchmarking, Teams reporting, and PRDs.",
           "Built a data-backed dynamic fee module across the OYO and G6 brands, adding $2M in annual margin.",
-          "Led FTC pricing-transparency compliance without losing conversion: simplified the prepaid funnel to cut page views 28%, improved Google Hotel Ads Center price accuracy 10%, and lifted hotel-detail-page-to-booking conversion 10%.",
+          "Launched a data-science-driven sponsored listings program on the Motel 6 platform, letting hotel owners buy higher placement on a cost-per-click model. 150 properties have opted in so far, with early click and revenue performance under analysis.",
+          "Led FTC pricing-transparency compliance with Legal without losing conversion: simplified the prepaid funnel to cut page views 28%, improved Google Hotel Ads Center price accuracy 10%, and lifted hotel-detail-page-to-booking conversion 10%, adding ~$750K in annual booking value.",
         ],
       },
     ],
@@ -236,7 +289,7 @@ export const professionalExperience: ProfessionalExperience[] = [
       {
         metric: "Booking conversion",
         value: "+10%",
-        context: "Hotel-detail-page-to-booking on a US portfolio running ~10,000 bookings a day.",
+        context: "Hotel-detail-page-to-booking, adding ~$750K in annual booking value.",
       },
       {
         metric: "Annual margin",
@@ -263,11 +316,11 @@ export const professionalExperience: ProfessionalExperience[] = [
         timeframe: "May 2024 - November 2025",
         summary: "Subscriber acquisition, conversion, and retention for the Android app.",
         achievements: [
-          "Launched the Android app and grew it to 1,000 monthly subscribers within six months.",
-          "Diagnosed engagement drop-off and shipped fixes that raised the Play Store rating from 2.3 to 4.0, Day-0 engagement 25%, and playable starts 30%.",
+          "Launched the Android app and grew it to 1,000 monthly subscribers within six months, worth ~$50K in LTV each month.",
+          "Diagnosed and fixed engagement drop-off, raising the Play Store rating from 2.3 to 4.0, Day-0 engagement 25%, and playable starts 30%.",
           "Traced a Day-0 gap between iPhone and iPad users to dashboard layout and redesigned it for 10% higher early engagement.",
-          "Launched web-to-app migration, converting 70% of mobile-web users and lifting trial-to-paid 15%, adding 800 incremental subscribers a month.",
-          "Built a first-time game-download algorithm that cut Day-1 cancellations 15% and raised trial-to-paid 8%, at $55 LTV per subscriber.",
+          "Launched web-to-app migration, converting 70% of mobile-web users and lifting trial-to-paid 15%, adding 800 incremental subscribers a month, or ~$530K in annual LTV.",
+          "Built an A/B-tested first-time game-download algorithm that cut Day-1 cancellations 15% and raised trial-to-paid 8%, at $55 LTV per subscriber.",
           "Designed a GPT-4o mini transcript workflow that reduced the content cycle from six weeks to two.",
         ],
       },
@@ -284,9 +337,9 @@ export const professionalExperience: ProfessionalExperience[] = [
         context: "Android subscribers within six months of launch.",
       },
       {
-        metric: "Subscriber LTV",
-        value: "$55",
-        context: "Lifetime value per subscriber on the plans this work grew.",
+        metric: "Annual LTV",
+        value: "~$530K",
+        context: "From 800 incremental subscribers a month at $55 LTV each.",
       },
     ],
   },
@@ -300,11 +353,11 @@ export const professionalExperience: ProfessionalExperience[] = [
     stages: [
       {
         role: "Product Manager",
-        timeframe: "April 2023 - May 2024",
+        timeframe: "March 2023 - May 2024",
         summary: "Aqualogica, the referral system, and house-of-brands product work.",
         achievements: [
-          "Sole product owner of aqualogica.in, the D2C website behind Aqualogica's INR 175 Cr (~$21M) annual revenue run rate; led GTM launch, strategy, roadmap, UX, analytics, QA, copy, and operations.",
-          "Rebuilt the homepage and search funnels off conversion analysis, improving homepage conversion 15% and search conversion 17%.",
+          "Sole product owner of aqualogica.in, the D2C website behind Aqualogica's ~$18M annual revenue run rate; led GTM launch, strategy, roadmap, UX, analytics, QA, copy, and operations.",
+          "A/B tested homepage and search funnel redesigns, lifting homepage conversion 15% and search conversion 17%.",
           "Owned the referral system across web, Android, iOS, and Yotobox; its MamaCash wallet-credit incentive drove 40% conversion for referral signups versus 20% for organic, and cohort-targeted visibility grew daily referral signups to 8% of organic daily acquisition.",
           "Reduced first-order discounts for Yotobox-acquired users 25% across Honasa brands.",
         ],
@@ -314,7 +367,7 @@ export const professionalExperience: ProfessionalExperience[] = [
         timeframe: "September 2021 - March 2023",
         summary: "Acquisition systems, new brand launches, and scalable platform foundations.",
         achievements: [
-          "Scaled Aqualogica to Honasa's fastest 0-to-100 Cr annual run rate.",
+          "Scaled Aqualogica to Honasa's fastest 0-to-~$10M annual run rate.",
           "Shipped the referral system on the Mamaearth website and app, cutting acquisition cost per new order from Rs. 620 to Rs. 580.",
           "Launched the BBlunt devices site on Shopify at Rs. 2,500+ AOV, and the Aqualogica platform in under 50 days.",
           "Partnered with engineering on scalable API contracts and event architecture supporting one million transactions per day.",
@@ -325,7 +378,7 @@ export const professionalExperience: ProfessionalExperience[] = [
         timeframe: "March 2021 - September 2021",
         summary: "Fraud and post-purchase operations for the Mamaearth customer journey.",
         achievements: [
-          "Automated fraud detection and order cancellation, eliminating manual review effort.",
+          "Automated fraud detection and order cancellation, cutting a six-hour manual review run per sale event to zero.",
           "Streamlined the post-purchase flow across Magento, Unicommerce, and Shiprocket, cutting non-serviceable orders to near-zero.",
         ],
       },
@@ -333,13 +386,13 @@ export const professionalExperience: ProfessionalExperience[] = [
     outcomes: [
       {
         metric: "Brand run rate",
-        value: "INR 175 Cr",
-        context: "Roughly $21M annual revenue on Aqualogica's D2C website, which I owned end to end.",
+        value: "~$18M",
+        context: "Annual revenue on Aqualogica's D2C website, which I owned end to end.",
       },
       {
         metric: "Conversion",
         value: "+15% / +17%",
-        context: "Homepage and search conversion, rebuilt off funnel analysis.",
+        context: "Homepage and search conversion, from A/B-tested redesigns.",
       },
       {
         metric: "Platform scale",
@@ -374,6 +427,10 @@ export const coachScreens: CoachScreen[] = [
 export const caseStudies: CaseStudy[] = [
   {
     slug: "ai-analytics-nl-to-sql",
+    seoTitle: "NL-to-SQL Analytics Agent Case Study",
+    seoDescription:
+      "How Madhur Jain shipped a two-agent NL-to-SQL analytics agent at PRISM (OYO): 85% accuracy on a golden dataset, now used by six teams.",
+    published: "2026-08-20",
     eyebrow: "AI analytics product",
     title: "An evaluated NL-to-SQL workflow for business teams",
     company: "PRISM (Parent Company of OYO)",
@@ -440,6 +497,10 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "gm-operations-agent",
+    seoTitle: "AI Agent for Hotel Operations: Case Study",
+    seoDescription:
+      "A general-manager operations agent at PRISM (OYO), in pilot at 40 UK and Europe properties and saving €24K a year at three of them.",
+    published: "2026-09-02",
     eyebrow: "Agentic operations product",
     title: "An operations agent for property general managers",
     company: "PRISM (Parent Company of OYO)",
@@ -450,9 +511,9 @@ export const caseStudies: CaseStudy[] = [
     keyDecision:
       "Scope the agent by operating function, and define the efficiency and accuracy criteria it has to meet before it scales past the pilot.",
     evidence:
-      "In pilot across 40 UK and Europe properties. Pilot results, the acceptance criteria themselves, and property-level data are confidential.",
+      "In pilot across 40 UK and Europe properties. The €24K annual saving comes from the three UK properties where the agent has replaced the on-site general manager. The acceptance criteria and property-level data are confidential.",
     summary:
-      "Building a general-manager operations agent for daily property operations, scoped across five operating functions and piloting at 40 UK and Europe properties against efficiency and accuracy criteria I defined.",
+      "Building a general-manager operations agent for daily property operations, scoped across five operating functions and piloting at 40 UK and Europe properties. It has replaced the on-site general manager at three of them, saving €24K a year.",
     tags: ["AI PM", "Agentic Workflows", "Operations", "Evaluation"],
     metrics: [
       {
@@ -466,9 +527,9 @@ export const caseStudies: CaseStudy[] = [
         context: "Finance, ground operations, vendor, compliance, and revenue",
       },
       {
-        label: "Status",
-        value: "In pilot",
-        context: "Measured against efficiency and accuracy criteria I defined",
+        label: "Annual saving",
+        value: "€24K",
+        context: "From three UK properties where it replaced the on-site general manager",
       },
     ],
     sections: [
@@ -490,7 +551,7 @@ export const caseStudies: CaseStudy[] = [
       {
         title: "Where it is now",
         body:
-          "The agent is in pilot across 40 properties in the UK and Europe, covering all five functions. I own deployment and release validation for it alongside the analytics agent.",
+          "The agent is in pilot across 40 properties in the UK and Europe, covering all five functions. At three UK properties it has replaced the on-site general manager, saving €24K a year. I own deployment and release validation for it alongside the analytics agent.",
       },
       {
         title: "What the pilot is testing",
@@ -501,6 +562,10 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "android-subscriber-growth",
+    seoTitle: "Android Subscription Growth Case Study",
+    seoDescription:
+      "How SplashLearn's Android app reached 1,000 monthly subscribers in six months, and web-to-app migration lifted trial-to-paid 15%.",
+    published: "2026-08-20",
     eyebrow: "Consumer app growth",
     title: "Android launch and retention systems for a learning product",
     company: "SplashLearn",
@@ -524,7 +589,7 @@ export const caseStudies: CaseStudy[] = [
       {
         label: "Trial-to-paid",
         value: "+15%",
-        context: "From web-to-app migration, plus 800 incremental subscribers a month",
+        context: "From web-to-app migration, plus ~$530K in annual subscriber LTV",
       },
       {
         label: "Content cycle",
@@ -561,7 +626,7 @@ export const caseStudies: CaseStudy[] = [
       {
         title: "What changed",
         body:
-          "The app reached 1,000 monthly subscribers within six months. The work lifted the Play Store rating from 2.3 to 4.0, Day-0 engagement 25%, playable starts 30%, and web-to-app trial-to-paid 15%, added 800 incremental subscribers a month, and cut Day-1 cancellations 15%, at $55 LTV per subscriber.",
+          "The app reached 1,000 monthly subscribers within six months, worth ~$50K in LTV each month. The work lifted the Play Store rating from 2.3 to 4.0, Day-0 engagement 25%, playable starts 30%, and web-to-app trial-to-paid 15%, added 800 incremental subscribers a month (~$530K in annual LTV), and cut Day-1 cancellations 15%.",
       },
       {
         title: "What I would carry forward",
@@ -572,6 +637,10 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "d2c-referral-conversion",
+    seoTitle: "Aqualogica D2C Growth Case Study",
+    seoDescription:
+      "How Madhur Jain owned Aqualogica's D2C site at Honasa (~$18M run rate), lifting homepage conversion 15% and search conversion 17%.",
+    published: "2026-08-20",
     eyebrow: "Honasa product journey",
     title: "Growing Aqualogica and acquisition systems across Honasa brands",
     company: "Honasa Consumer Limited: Mamaearth, Aqualogica, BBlunt, and Yotobox",
@@ -589,13 +658,13 @@ export const caseStudies: CaseStudy[] = [
     metrics: [
       {
         label: "Aqualogica run rate",
-        value: "INR 175 Cr",
-        context: "Roughly $21M a year on the D2C website I owned end to end",
+        value: "~$18M",
+        context: "Annual revenue on the D2C website I owned end to end",
       },
       {
         label: "Homepage and search conversion",
         value: "+15% / +17%",
-        context: "Rebuilt off funnel and conversion analysis",
+        context: "From A/B-tested homepage and search redesigns",
       },
       {
         label: "Platform scale",
@@ -632,7 +701,7 @@ export const caseStudies: CaseStudy[] = [
       {
         title: "What changed",
         body:
-          "Aqualogica reached an INR 175 Cr (~$21M) annual run rate and was Honasa's fastest brand to 100 Cr. Homepage and search conversion improved 15% and 17%. Referral signups reached 8% of organic daily acquisition and converted at 40% against 20% for organic, acquisition cost per new order fell from Rs. 620 to Rs. 580, Yotobox-acquired users needed 25% lower first-order discounts, and the event architecture supported one million daily transactions.",
+          "Aqualogica reached a ~$18M annual run rate and was Honasa's fastest brand to ~$10M. Homepage and search conversion improved 15% and 17%. Referral signups reached 8% of organic daily acquisition and converted at 40% against 20% for organic, acquisition cost per new order fell from Rs. 620 to Rs. 580, Yotobox-acquired users needed 25% lower first-order discounts, and the event architecture supported one million daily transactions.",
       },
       {
         title: "What I would carry forward",
@@ -643,6 +712,10 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "coach-cross-platform",
+    seoTitle: "Coach Fitness App Build: Case Study",
+    seoDescription:
+      "How Madhur Jain built Coach solo across web, iOS, and Android: the product decisions, architecture, and evaluation criteria behind it.",
+    published: "2026-08-20",
     eyebrow: "Independent product build",
     title: "Coach: one fitness product across web, iOS, and Android",
     company: "Personal product build",

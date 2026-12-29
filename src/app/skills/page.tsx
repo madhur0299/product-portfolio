@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
   "Product Management Skills: AI, Growth and Data",
-  "Evidence of Madhur Jain's product skills in AI evaluation, growth and monetization, strategy, experimentation, SQL, and cross-platform delivery, with the tools behind them.",
+  "Madhur Jain's product skills in AI evaluation, pricing, growth, experimentation, and SQL, each tied to evidence from shipped work.",
   "/skills",
 );
 
@@ -14,7 +14,7 @@ const outcomes = [
   { value: "85%", label: "NL-to-SQL accuracy", detail: "Golden-dataset evaluation at PRISM" },
   { value: "6 teams", label: "Running their own analysis", detail: "Adoption of the analytics agent at PRISM" },
   { value: "+15%", label: "Trial-to-paid", detail: "Web-to-app subscription migration at SplashLearn" },
-  { value: "INR 175 Cr", label: "Aqualogica run rate", detail: "Roughly $21M a year on a site I owned at Honasa" },
+  { value: "~$18M", label: "Aqualogica run rate", detail: "Annual revenue on a D2C site I owned at Honasa" },
 ];
 
 const proofLinks = [

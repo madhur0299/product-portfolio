@@ -3,7 +3,9 @@ import { Hanken_Grotesk, JetBrains_Mono, Manrope } from "next/font/google";
 import "./globals.css";
 import { HashScroll } from "@/components/hash-scroll";
 import { MotionProvider } from "@/components/motion-provider";
-import { profile } from "@/data/portfolio";
+import { JsonLd } from "@/components/json-ld";
+import { education, profile } from "@/data/portfolio";
+import { siteUrl } from "@/lib/metadata";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -23,9 +25,8 @@ const hankenGrotesk = Hanken_Grotesk({
   display: "swap",
 });
 
-const siteUrl = "https://www.madhurjain.in";
 const description =
-  "Madhur Jain combines customer insight, commercial judgment, data fluency, and hands-on AI depth across growth, pricing, subscriptions, and ecommerce products.";
+  "Madhur Jain is a product manager at PRISM, the parent company of OYO, working on pricing, conversion, and AI products for OYO US and Motel 6.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -95,10 +96,8 @@ export default function RootLayout({
         <MotionProvider />
         <HashScroll />
         {children}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
+        <JsonLd
+          data={{
               "@context": "https://schema.org",
               "@graph": [
                 {
@@ -115,8 +114,9 @@ export default function RootLayout({
                   "@id": `${siteUrl}/#person`,
                   name: profile.name,
                   url: siteUrl,
-                  jobTitle: "Product Manager",
-                  description,
+                  jobTitle: "Product Manager III",
+                  description: profile.bio,
+                  image: `${siteUrl}${profile.portrait}`,
                   homeLocation: {
                     "@type": "Place",
                     name: profile.location,
@@ -124,11 +124,20 @@ export default function RootLayout({
                   worksFor: {
                     "@type": "Organization",
                     name: "PRISM",
+                    description: "Parent company of OYO",
                   },
+                  alumniOf: [
+                    { "@type": "CollegeOrUniversity", name: education.institution },
+                    { "@type": "Organization", name: "SplashLearn" },
+                    { "@type": "Organization", name: "Honasa Consumer Limited", alternateName: "Mamaearth" },
+                  ],
                   sameAs: [profile.linkedinUrl, profile.githubUrl],
                   knowsAbout: [
                     "AI product management",
                     "Consumer products",
+                    "LLM evaluation",
+                    "Text-to-SQL",
+                    "Agentic workflows",
                     "Data products",
                     "Consumer growth",
                     "Pricing",
@@ -138,7 +147,6 @@ export default function RootLayout({
                   ],
                 },
               ],
-            }),
           }}
         />
       </body>

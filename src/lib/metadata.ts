@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { profile } from "@/data/portfolio";
 
-const siteUrl = "https://www.madhurjain.in";
+export const siteUrl = "https://www.madhurjain.in";
 
 export function pageMetadata(title: string, description: string, path: string): Metadata {
   const canonical = path === "/" ? siteUrl : `${siteUrl}${path}`;

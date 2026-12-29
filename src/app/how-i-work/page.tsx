@@ -4,7 +4,7 @@ import { operatingSystem, workingPrinciples } from "@/data/portfolio";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
-  "Product Management Approach",
+  "How I Work: Product Management Approach",
   "How Madhur Jain frames product problems, chooses measurable levers, ships with instrumentation, and reviews evidence after launch.",
   "/how-i-work",
 );

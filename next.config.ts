@@ -53,7 +53,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Content-Disposition",
-            value: 'attachment; filename="Madhur-Jain-Resume.pdf"',
+            value: 'inline; filename="Madhur-Jain-Resume.pdf"',
           },
         ],
       },

@@ -10,7 +10,7 @@ export const contentType = "image/png";
 const proof = [
   ["85%", "NL-to-SQL accuracy"],
   ["+10%", "Booking conversion"],
-  ["~$21M", "D2C run rate owned"],
+  ["~$18M", "D2C run rate owned"],
 ];
 
 export default function OpenGraphImage() {

@@ -2,12 +2,11 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { CoachDemoVideo } from "@/components/coach-demo-video";
+import { JsonLd } from "@/components/json-ld";
 import { PortfolioFooter } from "@/components/portfolio-footer";
 import { SiteHeader } from "@/components/site-header";
 import { coachCapabilities, coachScreens, getCaseStudy } from "@/data/portfolio";
-import { pageMetadata } from "@/lib/metadata";
-
-const siteUrl = "https://www.madhurjain.in";
+import { pageMetadata, siteUrl } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
   "Coach: Cross-Platform Fitness Product Build",
@@ -149,7 +148,7 @@ export default function CoachPage() {
         </section>
       </main>
       <PortfolioFooter />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <JsonLd data={structuredData} />
     </>
   );
 }
